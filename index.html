@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ビジネス略語クイズ - 社会人1年目のための用語学習</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #F5F5F5;
+            color: #1A1A1A;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+
+        .option-btn:hover {
+            transform: scale(1.02);
+            background-color: #1A1A1A;
+            color: white;
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white border-b border-[#E5E5E5] py-4 px-6 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-[#1A1A1A] text-white p-1.5 rounded">
+                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                </div>
+                <h1 class="font-bold tracking-tight text-lg">BIZ-TERM <span class="text-[#9E9E9E] font-medium">QUIZ</span></h1>
+            </div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-[#9E9E9E]">
+                v2.0 / 100 Questions
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-6">
+        <div id="app-container" class="w-full max-w-2xl">
+            <!-- Content will be injected here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-[#E5E5E5] bg-white">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-[#9E9E9E] text-xs">
+            <div class="flex items-center gap-4">
+                <span>© 2026 BIZ-TERM PROJECT</span>
+                <span class="w-1 h-1 bg-[#E5E5E5] rounded-full"></span>
+                <span>FOR NEW GRADUATES</span>
+            </div>
+            <div class="flex gap-6 font-medium">
+                <span class="hover:text-[#1A1A1A] cursor-default transition-colors">ABBREVIATIONS</span>
+                <span class="hover:text-[#1A1A1A] cursor-default transition-colors">KATAKANA</span>
+                <span class="hover:text-[#1A1A1A] cursor-default transition-colors">JARGON</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Questions Data ---
+        const QUESTIONS = [
+            { id: 1, word: "MTG", options: ["ミーティング", "マネジメント", "マーケティング", "モニタリング"], answer: 0, explanation: "Meetingの略。会議や打ち合わせのことです。", category: 'abbreviation' },
+            { id: 2, word: "NR", options: ["ノーリターン（直帰）", "ノーリプライ（返信不要）", "ノーリクエスト（要望なし）", "ノーリサーチ（調査なし）"], answer: 0, explanation: "No Returnの略。外出先から会社に戻らず、そのまま帰宅することを指します。", category: 'abbreviation' },
+            { id: 3, word: "ASAP", options: ["できるだけ早く", "後で確認する", "承認済み", "会議中"], answer: 0, explanation: "As Soon As Possibleの略。「アサップ」や「エーエスエーピー」と読み、至急の対応を求める際に使われます。", category: 'abbreviation' },
+            { id: 4, word: "KPI", options: ["重要業績評価指標", "知識プロセス指標", "主要利益指標", "顧客満足度指標"], answer: 0, explanation: "Key Performance Indicatorの略。目標達成に向けたプロセスの達成度合いを測る指標です。", category: 'abbreviation' },
+            { id: 5, word: "OJT", options: ["職場内訓練", "オンライン研修", "外部委託訓練", "目標管理制度"], answer: 0, explanation: "On the Job Trainingの略。実際の仕事を通じて必要な知識や技術を身につける教育方法です。", category: 'abbreviation' },
+            { id: 6, word: "PDCA", options: ["計画・実行・評価・改善", "生産・流通・消費・廃棄", "企画・開発・検証・公開", "購入・配送・確認・承認"], answer: 0, explanation: "Plan(計画)・Do(実行)・Check(評価)・Action(改善)のサイクルを回し、業務を継続的に改善する手法です。", category: 'abbreviation' },
+            { id: 7, word: "BtoB", options: ["企業間取引", "企業対個人取引", "個人間取引", "バックオフィス業務"], answer: 0, explanation: "Business to Businessの略。企業が企業を相手に行う取引のことです。", category: 'abbreviation' },
+            { id: 8, word: "FY", options: ["年度", "会計報告", "最終確認", "来年度"], answer: 0, explanation: "Fiscal Yearの略。会計年度を指します（例：FY2024）。", category: 'abbreviation' },
+            { id: 9, word: "アジェンダ", options: ["会議の議題", "最終決定事項", "参加者リスト", "議事録"], answer: 0, explanation: "Agenda。会議の目的や検討項目をまとめた計画のことです。", category: 'katakana' },
+            { id: 10, word: "コンセンサス", options: ["合意・同意", "対立・競争", "調査・分析", "報告・連絡"], answer: 0, explanation: "Consensus。関係者の意見が一致していること、または根回しをして合意を得ることを指します。", category: 'katakana' },
+            { id: 11, word: "エビデンス", options: ["証拠・根拠", "期待・要望", "経験・実績", "評価・感想"], answer: 0, explanation: "Evidence。主張の裏付けとなるデータや、言った言わないを防ぐための議事録・メールなどを指します。", category: 'katakana' },
+            { id: 12, word: "フィックス", options: ["最終決定・確定", "修正・変更", "延期・保留", "提案・相談"], answer: 0, explanation: "Fix。内容が確定することや、最終的な合意に至ることを指します。", category: 'katakana' },
+            { id: 13, word: "リスケ", options: ["スケジュールの再調整", "スケジュールのキャンセル", "スケジュールの確認", "スケジュールの共有"], answer: 0, explanation: "Rescheduleの略。予定を変更し、組み直すことを指します。", category: 'katakana' },
+            { id: 14, word: "バッファ", options: ["余裕・ゆとり", "遅れ・遅延", "締め切り・期限", "目標・ノルマ"], answer: 0, explanation: "Buffer。時間や予算、人員などに持たせる「ゆとり」のことです。", category: 'katakana' },
+            { id: 15, word: "アサイン", options: ["割り当てる・任命する", "辞退する・断る", "評価する・採点する", "教育する・指導する"], answer: 0, explanation: "Assign。プロジェクトのメンバーに選んだり、業務を割り振ったりすることを指します。", category: 'katakana' },
+            { id: 16, word: "ナレッジ", options: ["知識・経験", "人脈・つながり", "道具・設備", "時間・期間"], answer: 0, explanation: "Knowledge。有益な情報や、業務を通じて得た知見・ノウハウのことです。", category: 'katakana' },
+            { id: 17, word: "叩き台", options: ["検討用の素案", "最終的な成果物", "批判の対象", "会議の机"], answer: 0, explanation: "批判や検討を加えてより良いものにするための、最初のラフな案のことです。", category: 'jargon' },
+            { id: 18, word: "腹落ち", options: ["納得・理解すること", "お腹が空くこと", "失敗すること", "責任を取ること"], answer: 0, explanation: "物事の内容を十分に理解し、心から納得することを指します。", category: 'jargon' },
+            { id: 19, word: "握る", options: ["合意を得る・約束する", "独占する", "隠蔽する", "操作する"], answer: 0, explanation: "事前に相手と合意を得ておくことや、条件を確定させることを指します。", category: 'jargon' },
+            { id: 20, word: "巻き取る", options: ["他人の業務を引き受ける", "業務を中止する", "業務を急ぐ", "業務を整理する"], answer: 0, explanation: "他の人が担当していた業務を、自分の担当として引き受けて進めることを指します。", category: 'jargon' },
+            { id: 21, word: "ROI", options: ["投資利益率", "売上高利益率", "自己資本利益率", "在庫回転率"], answer: 0, explanation: "Return On Investmentの略。投資した費用に対して、どれだけの利益が得られたかを示す指標です。", category: 'abbreviation' },
+            { id: 22, word: "DX", options: ["デジタルトランスフォーメーション", "データエクスチェンジ", "ダイレクトエクスペリエンス", "デジタル拡張"], answer: 0, explanation: "Digital Transformationの略。IT浸透により人々の生活をあらゆる面で良い方向に変化させることです。なぜかXと略されます。", category: 'abbreviation' },
+            { id: 23, word: "SaaS", options: ["サービスとしてのソフトウェア", "サービスとしてのシステム", "サービスとしてのストレージ", "サービスとしてのセキュリティ"], answer: 0, explanation: "Software as a Serviceの略。クラウド上で提供されるソフトウェアサービスのことです（例：Slack, Zoom）。", category: 'abbreviation' },
+            { id: 24, word: "CRM", options: ["顧客関係管理", "顧客資源管理", "顧客収益管理", "顧客反応管理"], answer: 0, explanation: "Customer Relationship Managementの略。顧客との関係を管理し、満足度を高める手法やツールのことです。", category: 'abbreviation' },
+            { id: 25, word: "NDA", options: ["秘密保持契約", "新規開発契約", "非独占契約", "ネットワーク配信契約"], answer: 0, explanation: "Non-Disclosure Agreementの略。取引で知った秘密情報を第三者に漏らさないことを約束する契約です。", category: 'abbreviation' },
+            { id: 26, word: "MOU", options: ["覚書", "経営方針", "市場調査", "月次報告"], answer: 0, explanation: "Memorandum of Understandingの略。正式な契約の前に、双方の合意事項を記した文書です。", category: 'abbreviation' },
+            { id: 27, word: "IPO", options: ["新規公開株", "知的財産権", "社内公募", "国際特許"], answer: 0, explanation: "Initial Public Offeringの略。未上場企業が株式を証券取引所に上場し、誰でも売買できるようにすることです。", category: 'abbreviation' },
+            { id: 28, word: "CSR", options: ["企業の社会的責任", "顧客満足度調査", "企業戦略報告", "顧客サービス規定"], answer: 0, explanation: "Corporate Social Responsibilityの略。企業が社会に対して果たすべき責任のことです。", category: 'abbreviation' },
+            { id: 29, word: "SDGs", options: ["持続可能な開発目標", "社会発展目標", "持続的成長戦略", "社会格差ぜ正目標"], answer: 0, explanation: "Sustainable Development Goalsの略。2030年までに達成すべき国際的な目標です。", category: 'abbreviation' },
+            { id: 30, word: "IR", options: ["投資家向け広報", "社内規定", "知的財産", "国際関係"], answer: 0, explanation: "Investor Relationsの略。企業が投資家に対して、財務状況などの投資判断に必要な情報を提供することです。", category: 'abbreviation' },
+            { id: 31, word: "BtoC", options: ["企業対消費者間取引", "企業間取引", "消費者間取引", "政府対企業間取引"], answer: 0, explanation: "Business to Consumerの略。企業が一般消費者を相手に行う取引のことです。", category: 'abbreviation' },
+            { id: 32, word: "CEO", options: ["最高経営責任者", "最高執行責任者", "最高財務責任者", "最高技術責任者"], answer: 0, explanation: "Chief Executive Officerの略。企業の経営全般に対して責任を持つトップのことです。", category: 'abbreviation' },
+            { id: 33, word: "CFO", options: ["最高財務責任者", "最高経営責任者", "最高執行責任者", "最高技術責任者"], answer: 0, explanation: "Chief Financial Officerの略。企業の財務戦略を統括する責任者のことです。", category: 'abbreviation' },
+            { id: 34, word: "CTO", options: ["最高技術責任者", "最高経営責任者", "最高執行責任者", "最高財務責任者"], answer: 0, explanation: "Chief Technology Officerの略。企業の技術戦略を統括する責任者のことです。", category: 'abbreviation' },
+            { id: 35, word: "COO", options: ["最高執行責任者", "最高経営責任者", "最高財務責任者", "最高技術責任者"], answer: 0, explanation: "Chief Operating Officerの略。CEOの指示のもと、日々の業務執行を統括する責任者のことです。", category: 'abbreviation' },
+            { id: 36, word: "SNS", options: ["ソーシャル・ネットワーキング・サービス", "ソーシャル・ニュース・サイト", "ソーシャル・ネットワーク・システム", "ソーシャル・ナビゲーション・サービス"], answer: 0, explanation: "Social Networking Serviceの略。社会的ネットワークをインターネット上で構築するサービスです。", category: 'abbreviation' },
+            { id: 37, word: "PR", options: ["パブリック・リレーションズ", "プロモーション", "プレス・リリース", "プライベート・リレーションズ"], answer: 0, explanation: "Public Relationsの略。組織と社会が良好な関係を築くための活動全般を指します。", category: 'abbreviation' },
+            { id: 38, word: "HR", options: ["ヒューマン・リソース", "ヒューマン・リレーションズ", "ヒューマン・ライツ", "ヒューマン・リサーチ"], answer: 0, explanation: "Human Resourcesの略。人的資源、つまり「人事」のことを指します。", category: 'abbreviation' },
+            { id: 39, word: "ESG", options: ["環境・社会・ガバナンス", "環境・持続可能性・成長", "環境・社会・成長", "環境・持続可能性・ガバナンス"], answer: 0, explanation: "Environment(環境)・Social(社会)・Governance(ガバナンス)の略。投資家が企業の持続可能性を評価する際の指標です。", category: 'abbreviation' },
+            { id: 40, word: "M&A", options: ["合併・買収", "市場分析", "管理・運営", "マーケティング・広告"], answer: 0, explanation: "Mergers and Acquisitionsの略。企業の合併や買収のことです。", category: 'abbreviation' },
+            { id: 41, word: "コミット", options: ["責任を持って取り組む", "約束を破る", "会議に参加する", "報告書を出す"], answer: 0, explanation: "Commitment。責任を伴う約束や、目標達成に全力を尽くすことを指します。", category: 'katakana' },
+            { id: 42, word: "ベネフィット", options: ["利益・恩恵", "費用・コスト", "リスク・危険", "努力・苦労"], answer: 0, explanation: "Benefit。製品やサービスを利用することで得られるプラスの効果や利益のことです。", category: 'katakana' },
+            { id: 43, word: "リソース", options: ["資源・資産", "結果・成果", "問題・課題", "計画・予定"], answer: 0, explanation: "Resource。人・モノ・金・時間など、業務を遂行するために必要な資源のことです。", category: 'katakana' },
+            { id: 44, word: "スキーム", options: ["枠組み・計画", "技術・技能", "競争・対立", "評価・採点"], answer: 0, explanation: "Scheme。目的を達成するための具体的な計画や仕組みのことです。", category: 'katakana' },
+            { id: 45, word: "スキルアップ", options: ["能力を向上させる", "給料を上げる", "役職を上げる", "時間を短縮する"], answer: 0, explanation: "Skill up。訓練や学習によって、自分の持っている技術や能力を高めることです。", category: 'katakana' },
+            { id: 46, word: "キャリアパス", options: ["将来の経歴の道筋", "通勤経路", "仕事の道具", "履歴書の書き方"], answer: 0, explanation: "Career path。目標とする役職や職務に就くために必要な経験や順序のことです。", category: 'katakana' },
+            { id: 47, word: "ワークライフバランス", options: ["仕事と生活の調和", "仕事の優先順位", "生活費の管理", "仕事の効率化"], answer: 0, explanation: "Work-life balance。仕事と私生活のどちらも充実させ、バランスを保つことです。", category: 'katakana' },
+            { id: 48, word: "テレワーク", options: ["場所を選ばない働き方", "テレビ会議", "電話営業", "IT業界の仕事"], answer: 0, explanation: "Telework。ICTを活用し、場所や時間にとらわれない柔軟な働き方のことです。", category: 'katakana' },
+            { id: 49, word: "サステナブル", options: ["持続可能な", "最新の", "高価な", "効率的な"], answer: 0, explanation: "Sustainable。環境や社会を壊さず、将来にわたって維持できることです。", category: 'katakana' },
+            { id: 50, word: "ダイバーシティ", options: ["多様性", "均一性", "専門性", "効率性"], answer: 0, explanation: "Diversity。性別、年齢、国籍などの違いを認め、多様な人材を活かすことです。", category: 'katakana' },
+            { id: 51, word: "コンプライアンス", options: ["法令遵守", "顧客満足", "利益追求", "技術革新"], answer: 0, explanation: "Compliance。法律や規則、社会的な倫理を守って企業活動を行うことです。", category: 'katakana' },
+            { id: 52, word: "ガバナンス", options: ["企業統治", "企業宣伝", "企業買収", "企業文化"], answer: 0, explanation: "Governance。企業が不正を行わず、健全な経営を行うための管理体制のことです。", category: 'katakana' },
+            { id: 53, word: "クライアント", options: ["顧客・依頼主", "上司・先輩", "同僚・仲間", "競合他社"], answer: 0, explanation: "Client。サービスや製品を購入・利用する顧客や、仕事を依頼してくる相手のことです。", category: 'katakana' },
+            { id: 54, word: "ターゲット", options: ["対象・標的", "目標・ノルマ", "期限・締切", "予算・費用"], answer: 0, explanation: "Target。広告や販売などの活動で、狙いとする特定の層のことです。", category: 'katakana' },
+            { id: 55, word: "セグメント", options: ["区分・断片", "全体・集合", "平均・中央", "最大・最小"], answer: 0, explanation: "Segment。市場や顧客を、共通の属性（年齢、地域など）で分けたグループのことです。", category: 'katakana' },
+            { id: 56, word: "ブランディング", options: ["ブランド価値を高める活動", "ブランドの偽物を作る", "ブランドを安売りする", "ブランドを廃止する"], answer: 0, explanation: "Branding。共通のイメージを浸透させ、他社と差別化して価値を高めることです。", category: 'katakana' },
+            { id: 57, word: "プロモーション", options: ["販売促進活動", "昇進・昇格", "生産管理", "市場調査"], answer: 0, explanation: "Promotion。製品やサービスの認知度を高め、購買を促す活動のことです。", category: 'katakana' },
+            { id: 58, word: "プラットフォーム", options: ["基盤・土台", "最終目的地", "一時的な場所", "高い建物"], answer: 0, explanation: "Platform。サービスやシステムを動かすための共通の基盤となる環境のことです。", category: 'katakana' },
+            { id: 59, word: "イノベーション", options: ["技術革新・刷新", "現状維持", "コスト削減", "人員整理"], answer: 0, explanation: "Innovation。新しい技術や考え方を取り入れ、社会に大きな変化をもたらすことです。", category: 'katakana' },
+            { id: 60, word: "スタートアップ", options: ["急成長を目指す新興企業", "パソコンの起動", "運動の開始", "会社の設立準備"], answer: 0, explanation: "Startup。独自のビジネスモデルで短期間での急成長を目指す、設立間もない企業のことです。", category: 'katakana' },
+            { id: 61, word: "ロジカルシンキング", options: ["論理的思考", "直感的思考", "創造的思考", "批判的思考"], answer: 0, explanation: "Logical Thinking。物事を整理し、矛盾なく筋道を立てて考える思考法です。", category: 'katakana' },
+            { id: 62, word: "フィードバック", options: ["評価や改善点の指摘", "情報の漏洩", "過去への回帰", "責任の転嫁"], answer: 0, explanation: "Feedback。行動や結果に対して、改善や成長のための意見を伝えることです。", category: 'katakana' },
+            { id: 63, word: "アウトプット", options: ["成果・発信", "入力・取り込み", "分析・検討", "保留・延期"], answer: 0, explanation: "Output。学んだことや考えたことを、形にして出したり発信したりすることです。", category: 'katakana' },
+            { id: 64, word: "インプット", options: ["知識の習得・入力", "成果の発表", "外部への委託", "データの削除"], answer: 0, explanation: "Input。本を読んだり人の話を聞いたりして、知識や情報を取り込むことです。", category: 'katakana' },
+            { id: 65, word: "ボトルネック", options: ["全体の足を引っ張る要素", "ボトルの首の部分", "解決の糸口", "成功の鍵"], answer: 0, explanation: "Bottleneck。全体の作業効率を低下させている、最も時間や手間がかかっている部分のことです。", category: 'katakana' },
+            { id: 66, word: "コストパフォーマンス", options: ["費用対効果", "生産性の向上", "価格の安さ", "品質の高さ"], answer: 0, explanation: "Cost Performance。支払った費用に対して、どれだけの価値や効果が得られたかということです。", category: 'katakana' },
+            { id: 67, word: "タイパ", options: ["タイムパフォーマンス", "タイピングの速さ", "時間の無駄遣い", "締め切り厳守"], answer: 0, explanation: "Time Performanceの略。費やした時間に対して得られる満足度や効果のことです。", category: 'katakana' },
+            { id: 68, word: "デフォルト", options: ["初期設定・標準", "契約違反", "データの欠損", "期限切れ"], answer: 0, explanation: "Default。何もしない状態での標準設定や、当たり前の状態を指します。", category: 'katakana' },
+            { id: 69, word: "カスタマイズ", options: ["好みに合わせて作り変える", "大量生産する", "そのまま使う", "修理する"], answer: 0, explanation: "Customize。既存のものを、特定の目的や好みに合わせて作り直すことです。", category: 'katakana' },
+            { id: 70, word: "アップデート", options: ["最新の状態に更新する", "過去のデータを消す", "新しいものを買う", "修理に出す"], answer: 0, explanation: "Update。ソフトウェアなどを最新の状態に書き換えることです。", category: 'katakana' },
+            { id: 71, word: "アジャイル", options: ["素早い・機敏な開発手法", "慎重な・丁寧な開発手法", "大規模な・複雑な開発手法", "外部に委託する開発手法"], answer: 0, explanation: "Agile。短い期間で開発と評価を繰り返し、柔軟に進める手法のことです。", category: 'katakana' },
+            { id: 72, word: "スクラム", options: ["チームで協力する開発手法", "一人で集中する開発手法", "ラグビーの練習", "外部との交渉"], answer: 0, explanation: "Scrum。アジャイル開発の一種で、チームが密に連携して進める手法です。", category: 'katakana' },
+            { id: 73, word: "ウォーターフォール", options: ["工程を順に進める開発手法", "滝を見に行くこと", "自由に進める開発手法", "同時に進める開発手法"], answer: 0, explanation: "Waterfall。上流から下流へ、各工程を順番に終わらせていく伝統的な手法です。", category: 'katakana' },
+            { id: 74, word: "振り返り", options: ["過去の行動を評価・改善する", "後ろを向くこと", "反省して落ち込むこと", "他人のせいにすること"], answer: 0, explanation: "Retrospective。プロジェクトの節目などで、良かった点や改善点を話し合うことです。", category: 'jargon' },
+            { id: 75, word: "共有", options: ["情報を全員に広める", "独り占めする", "秘密にする", "捨てる"], answer: 0, explanation: "Share。持っている情報や知見を、チームのメンバーに伝えて共通認識にすることです。", category: 'jargon' },
+            { id: 76, word: "連携", options: ["協力して動く", "一人で頑張る", "命令に従う", "監視する"], answer: 0, explanation: "Collaboration。複数の人や部署が、目的のために連絡を取り合いながら協力することです。", category: 'jargon' },
+            { id: 77, word: "ホウレンソウ", options: ["報告・連絡・相談", "野菜の名前", "放置・練習・早退", "放送・練習・相談"], answer: 0, explanation: "ビジネスの基本。報告(結果を伝える)、連絡(事実を伝える)、相談(判断を仰ぐ)の頭文字です。", category: 'jargon' },
+            { id: 78, word: "お世話になっております", options: ["定番の挨拶", "感謝の言葉", "謝罪の言葉", "依頼の言葉"], answer: 0, explanation: "ビジネスメールや電話で、相手との関係性に関わらず最初に使う最も一般的な挨拶です。", category: 'jargon' },
+            { id: 79, word: "お疲れ様です", options: ["社内での定番の挨拶", "社外への挨拶", "目下の人への挨拶", "終わった後の挨拶"], answer: 0, explanation: "社内の人に会った時や、メールの冒頭で使う万能な挨拶です。", category: 'jargon' },
+            { id: 80, word: "各位", options: ["皆様（複数人への敬称）", "特定の個人", "目下の人", "自分自身"], answer: 0, explanation: "メールなどで、複数の人に対して一度に敬意を表す言葉です（例：関係者各位）。", category: 'jargon' },
+            { id: 81, word: "弊社", options: ["自分の会社（へりくだる）", "相手の会社", "大きな会社", "取引先の会社"], answer: 0, explanation: "自分の会社を謙遜して呼ぶ言葉です。社外の人に対して使います。", category: 'jargon' },
+            { id: 82, word: "貴社", options: ["相手の会社（話し言葉）", "自分の会社", "相手の会社（書き言葉）", "有名な会社"], answer: 2, explanation: "相手の会社を敬って呼ぶ言葉です。主にメールや手紙などの「書き言葉」で使います。", category: 'jargon' },
+            { id: 83, word: "御社", options: ["相手の会社（話し言葉）", "自分の会社", "相手の会社（書き言葉）", "有名な会社"], answer: 0, explanation: "相手の会社を敬って呼ぶ言葉です。主に面接や商談などの「話し言葉」で使います。", category: 'jargon' },
+            { id: 84, word: "承知いたしました", options: ["理解し、引き受ける", "断る", "後で考える", "他人に任せる"], answer: 0, explanation: "「分かりました」の謙譲語です。上司や取引先に対して使います。", category: 'jargon' },
+            { id: 85, word: "了解いたしました", options: ["理解した（同僚・目下向け）", "理解した（上司向け）", "断る", "驚く"], answer: 0, explanation: "「了解」は本来、目上の人が目下の人に使う言葉なので、上司には「承知いたしました」が適切です。", category: 'jargon' },
+            { id: 86, word: "ご苦労様です", options: ["目下の人へのねぎらい", "上司へのねぎらい", "社外への挨拶", "朝の挨拶"], answer: 0, explanation: "目上の人が目下の人に使う言葉です。上司に対して使うのは失礼にあたります。", category: 'jargon' },
+            { id: 87, word: "拝承", options: ["聞きました・承知しました", "見ました", "行きました", "書きました"], answer: 0, explanation: "「聞くこと」の謙譲語です。メールなどで「承知しました」の意味で使われることがあります。", category: 'jargon' },
+            { id: 88, word: "拝受", options: ["受け取りました", "送りました", "捨てました", "貸しました"], answer: 0, explanation: "「受けること」の謙譲語です。メールなどで資料を受け取った際に使います。", category: 'jargon' },
+            { id: 89, word: "ご教示ください", options: ["教えてください", "助けてください", "来てください", "見てください"], answer: 0, explanation: "知識や方法を教えてほしい時に使う、丁寧な表現です。", category: 'jargon' },
+            { id: 90, word: "ご査収ください", options: ["確認して受け取ってください", "捨ててください", "直してください", "送り返してください"], answer: 0, explanation: "資料などを添付した際に、「内容を確認して受け取ってください」という意味で使います。", category: 'jargon' },
+            { id: 91, word: "鉛筆なめなめ", options: ["数字を調整すること", "鉛筆を噛むこと", "丁寧に書くこと", "計算を間違えること"], answer: 0, explanation: "帳尻を合わせるために、計算や数字を操作・微調整することを指す古い業界用語です。", category: 'jargon' },
+            { id: 92, word: "全員野球", options: ["全員で協力すること", "野球をすること", "全員が主役になること", "全員が同じ服を着ること"], answer: 0, explanation: "役職や部署に関わらず、全員が一致団結して目標に取り組むことを指します。", category: 'jargon' },
+            { id: 93, word: "ざっくり", options: ["おおまかに・大体", "細かく・詳細に", "鋭く・厳しく", "ゆっくり・丁寧に"], answer: 0, explanation: "詳細を省いて、大まかな概要や見積もりを伝える時に使われます。", category: 'jargon' },
+            { id: 94, word: "持ち帰る", options: ["一度検討するために保留する", "家に帰ること", "お弁当を買うこと", "盗むこと"], answer: 0, explanation: "その場では回答せず、会社に戻って上司と相談したり検討したりすることを指します。", category: 'jargon' },
+            { id: 95, word: "投げる", options: ["依頼する・丸投げする", "物を投げること", "諦めること", "怒ること"], answer: 0, explanation: "業務を誰かに依頼したり、指示を出したりすることを指します。", category: 'jargon' },
+            { id: 96, word: "振る", options: ["仕事を割り振る", "断る", "手を動かす", "忘れる"], answer: 0, explanation: "アサインと同様、誰かに業務を割り当てることを指します。", category: 'jargon' },
+            { id: 97, word: "落ちる", options: ["システムが停止する", "試験に失敗する", "納得する", "寝る"], answer: 0, explanation: "サーバーやアプリが過負荷などで正常に動作しなくなることを指します。", category: 'jargon' },
+            { id: 98, word: "固める", options: ["方針を確定させる", "冷やす", "守る", "集める"], answer: 0, explanation: "曖昧だった計画や内容を、最終的な決定事項として確定させることを指します。", category: 'jargon' },
+            { id: 99, word: "揉む", options: ["議論して内容を練る", "マッサージする", "喧嘩する", "混ぜる"], answer: 0, explanation: "会議などで意見を出し合い、内容をより良いものにブラッシュアップすることを指します。", category: 'jargon' },
+            { id: 100, word: "展開する", options: ["情報を共有・周知する", "箱を開ける", "話を広げる", "商売を始める"], answer: 0, explanation: "得た情報や決定事項を、関係する他のメンバーにも伝えることを指します。", category: 'jargon' }
+        ];
+
+        // --- State Management ---
+        let gameState = 'START'; // START, QUIZ, FEEDBACK, RESULT
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let lastAnswerCorrect = false;
+
+        const container = document.getElementById('app-container');
+
+        function render() {
+            container.innerHTML = '';
+            let content = '';
+
+            if (gameState === 'START') {
+                content = `
+                    <div class="bg-white border border-[#E5E5E5] rounded-3xl p-8 md:p-12 shadow-sm fade-in">
+                        <div class="flex flex-col gap-6">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-[#F5F5F5] text-[#9E9E9E] px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase border border-[#E5E5E5]">NEW GRADUATE</span>
+                                <span class="bg-[#F5F5F5] text-[#9E9E9E] px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase border border-[#E5E5E5]">BUSINESS TERMS</span>
+                            </div>
+                            
+                            <h2 class="text-4xl md:text-5xl font-bold leading-tight tracking-tighter">
+                                社会人1年目のための<br/>
+                                <span class="text-[#9E9E9E]">ビジネス用語クイズ</span>
+                            </h2>
+                            
+                            <p class="text-[#4A4A4A] leading-relaxed max-w-md">
+                                現場でよく使われる略語やカタカナ語、業界用語をマスターしましょう。全100問から厳選された20問が出題されます。
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4">
+                                <div class="border border-[#E5E5E5] p-4 rounded-2xl">
+                                    <div class="text-[#9E9E9E] text-[10px] font-bold uppercase tracking-widest mb-1">Total</div>
+                                    <div class="text-xl font-bold">100 Qs</div>
+                                </div>
+                                <div class="border border-[#E5E5E5] p-4 rounded-2xl">
+                                    <div class="text-[#9E9E9E] text-[10px] font-bold uppercase tracking-widest mb-1">Session</div>
+                                    <div class="text-xl font-bold">20 Qs</div>
+                                </div>
+                                <div class="border border-[#E5E5E5] p-4 rounded-2xl">
+                                    <div class="text-[#9E9E9E] text-[10px] font-bold uppercase tracking-widest mb-1">Time</div>
+                                    <div class="text-xl font-bold">~5 Min</div>
+                                </div>
+                            </div>
+
+                            <button onclick="startQuiz()" class="group flex items-center justify-center gap-3 bg-[#1A1A1A] text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform active:scale-95 w-full sm:w-fit">
+                                クイズを始める
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (gameState === 'QUIZ') {
+                const q = currentQuestions[currentIndex];
+                const progress = ((currentIndex) / currentQuestions.length) * 100;
+                
+                content = `
+                    <div class="fade-in">
+                        <div class="mb-8 flex justify-between items-end">
+                            <div>
+                                <div class="text-[#9E9E9E] text-[10px] font-bold uppercase tracking-widest mb-1">Question ${currentIndex + 1} of ${currentQuestions.length}</div>
+                                <div class="h-1 w-48 bg-[#E5E5E5] rounded-full overflow-hidden">
+                                    <div class="h-full bg-[#1A1A1A] progress-bar" style="width: ${progress}%"></div>
+                                </div>
+                            </div>
+                            <div class="text-xs font-bold text-[#9E9E9E]">
+                                SCORE: ${score}
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-8 md:p-12 shadow-sm mb-6">
+                            <div class="mb-8">
+                                <span class="bg-[#F5F5F5] text-[#9E9E9E] px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase border border-[#E5E5E5]">
+                                    ${q.category === 'abbreviation' ? 'ABBREVIATION' : q.category === 'katakana' ? 'KATAKANA' : 'JARGON'}
+                                </span>
+                            </div>
+                            <h3 class="text-3xl md:text-4xl font-bold mb-12 tracking-tight">
+                                「${q.word}」の意味として正しいものは？
+                            </h3>
+
+                            <div class="grid grid-cols-1 gap-3">
+                                ${q.options.map((opt, i) => `
+                                    <button onclick="handleAnswer(${i})" class="option-btn w-full text-left p-5 rounded-2xl border border-[#E5E5E5] font-medium transition-all flex justify-between items-center group">
+                                        ${opt}
+                                        <i data-lucide="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (gameState === 'FEEDBACK') {
+                const q = currentQuestions[currentIndex];
+                content = `
+                    <div class="fade-in">
+                        <div class="bg-white border border-[#E5E5E5] rounded-3xl overflow-hidden shadow-sm">
+                            <div class="p-8 md:p-12 ${lastAnswerCorrect ? 'bg-[#F0FFF4]' : 'bg-[#FFF5F5]'} flex items-center gap-6 border-b border-[#E5E5E5]">
+                                <div class="w-16 h-16 rounded-full flex items-center justify-center ${lastAnswerCorrect ? 'bg-[#48BB78] text-white' : 'bg-[#F56565] text-white'}">
+                                    <i data-lucide="${lastAnswerCorrect ? 'check' : 'x'}" class="w-8 h-8"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold ${lastAnswerCorrect ? 'text-[#2F855A]' : 'text-[#C53030]'}">
+                                        ${lastAnswerCorrect ? '正解です！' : '不正解です...'}
+                                    </h3>
+                                    <p class="text-sm opacity-70">正解は「${q.options[q.answer]}」でした。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="p-8 md:p-12">
+                                <div class="mb-8">
+                                    <div class="text-[#9E9E9E] text-[10px] font-bold uppercase tracking-widest mb-2">Explanation</div>
+                                    <p class="text-lg leading-relaxed text-[#4A4A4A]">
+                                        ${q.explanation}
+                                    </p>
+                                </div>
+
+                                <button onclick="nextQuestion()" class="group flex items-center justify-center gap-3 bg-[#1A1A1A] text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform active:scale-95 w-full sm:w-fit">
+                                    ${currentIndex === currentQuestions.length - 1 ? '結果を見る' : '次の問題へ'}
+                                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (gameState === 'RESULT') {
+                const percentage = Math.round((score / currentQuestions.length) * 100);
+                let message = '';
+                if (percentage === 100) message = '完璧です！ビジネス用語マスターですね。';
+                else if (percentage >= 80) message = '素晴らしい！現場でも自信を持って使えます。';
+                else if (percentage >= 60) message = '合格点です。さらに磨きをかけましょう。';
+                else message = 'もう少し復習が必要かもしれません。頑張りましょう！';
+
+                content = `
+                    <div class="bg-white border border-[#E5E5E5] rounded-3xl p-8 md:p-12 shadow-sm text-center fade-in">
+                        <div class="mb-8 flex justify-center">
+                            <div class="w-24 h-24 rounded-full bg-[#F5F5F5] flex items-center justify-center border-2 border-[#1A1A1A]">
+                                <i data-lucide="trophy" class="w-10 h-10"></i>
+                            </div>
+                        </div>
+                        
+                        <h2 class="text-4xl font-bold mb-2">QUIZ COMPLETED</h2>
+                        <p class="text-[#9E9E9E] font-medium mb-8 uppercase tracking-widest text-xs">Final Score Report</p>
+
+                        <div class="flex justify-center gap-8 mb-12">
+                            <div class="text-center">
+                                <div class="text-5xl font-bold mb-1">${score}</div>
+                                <div class="text-[#9E9E9E] text-[10px] font-bold uppercase tracking-widest">Correct</div>
+                            </div>
+                            <div class="w-px h-12 bg-[#E5E5E5] self-center"></div>
+                            <div class="text-center">
+                                <div class="text-5xl font-bold mb-1">${percentage}%</div>
+                                <div class="text-[#9E9E9E] text-[10px] font-bold uppercase tracking-widest">Accuracy</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xl font-medium mb-12 text-[#4A4A4A]">
+                            ${message}
+                        </p>
+
+                        <button onclick="restart()" class="group flex items-center justify-center gap-3 bg-[#1A1A1A] text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform active:scale-95 mx-auto">
+                            もう一度挑戦する
+                            <i data-lucide="refresh-cw" class="w-5 h-5 group-hover:rotate-180 transition-transform duration-500"></i>
+                        </button>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = content;
+            lucide.createIcons();
+        }
+
+        function startQuiz() {
+            // Shuffle and pick 20
+            currentQuestions = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 20);
+            currentIndex = 0;
+            score = 0;
+            gameState = 'QUIZ';
+            render();
+        }
+
+        function handleAnswer(index) {
+            const q = currentQuestions[currentIndex];
+            lastAnswerCorrect = index === q.answer;
+            if (lastAnswerCorrect) score++;
+            gameState = 'FEEDBACK';
+            render();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                gameState = 'QUIZ';
+            } else {
+                gameState = 'RESULT';
+            }
+            render();
+        }
+
+        function restart() {
+            gameState = 'START';
+            render();
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
